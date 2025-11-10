@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGHSS - Agendamento</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>SGHSS - Sistema de Gestão Hospitalar</h1>
+    </header>
+
+    <main>
+        
+        <form id="agendamento-form">
+            <h2>Agendar Nova Consulta</h2>
+            
+            <div class="form-group">
+                <label for="especialidade">Especialidade Médica:</label>
+                <select id="especialidade" name="especialidade" required>
+                    <option value="">Selecione...</option>
+                    <option value="cardiologia">Cardiologia</option>
+                    <option value="clinico_geral">Clínico Geral</option>
+                    <option value="dermatologia">Dermatologia</option>
+                    <option value="ortopedia">Ortopedia</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="medico">Médico:</label>
+                <select id="medico" name="medico" required disabled>
+                    <option value="">Selecione uma especialidade primeiro...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="data_consulta">Data e Hora Desejados:</label>
+                <input type="datetime-local" id="data_consulta" name="data_consulta" required>
+            </div>
+            
+            <button type="submit" class="btn">Agendar Consulta</button>
+            <a href="home.html" class="btn btn-secondary">Voltar (Home)</a>
+        </form>
+
+        <div id="comprovante" class="hidden">
+            <h2>Consulta Agendada com Sucesso!</h2>
+            <p>Aqui está o seu comprovante:</p>
+
+            <div class="comprovante-detalhes">
+                <p><strong>Especialidade:</strong> <span id="comp-especialidade"></span></p>
+                <p><strong>Médico:</strong> <span id="comp-medico"></span></p>
+                <p><strong>Data e Hora:</strong> <span id="comp-data-hora"></span></p>
+            </div>
+
+            <p class="instrucao-impressao">Guarde ou imprima este comprovante. Recomendamos chegar com 15 minutos de antecedência.</p>
+
+            <div class="comprovante-acoes">
+                <button onclick="window.print()" class="btn">Imprimir</button>
+                <a href="home.html" class="btn btn-secondary">Voltar para Home</a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Projeto Multidisciplinar - SGHSS - 2025</p>
+    </footer>
+
+    <script src="agendamento.js"></script>
+</body>
+</html>
